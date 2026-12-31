@@ -37,7 +37,10 @@ export default function Memories() {
   const [playing, setPlaying] = useState(true);
   const [loaded, setLoaded] = useState(-1);
   const [failed, setFailed] = useState(false);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
+  const currentIndex = useRef(0);
+  const fadeTimer = useRef<number | null>(null);
   const photo = photos[index];
   const end = index === last;
   const ready = loaded === index;
@@ -75,6 +78,18 @@ export default function Memories() {
       upcoming.src = photoUrl(index + 1);
     }
   }, [index, end, ready]);
+
+  useEffect(() => {
+    if (currentIndex.current === index) return;
+    const outgoing = currentIndex.current;
+    currentIndex.current = index;
+    setPreviousIndex(outgoing);
+    if (fadeTimer.current !== null) window.clearTimeout(fadeTimer.current);
+    fadeTimer.current = window.setTimeout(() => setPreviousIndex(null), 700);
+    return () => {
+      if (fadeTimer.current !== null) window.clearTimeout(fadeTimer.current);
+    };
+  }, [index]);
 
   // Start each photo's reading time only once it is on screen.
   useEffect(() => {
@@ -132,22 +147,38 @@ export default function Memories() {
               Try loading this photo again
             </button>
           ) : (
-            <Image
-              key={photo.file}
-              className={ready ? "print visible-print" : "print"}
-              src={photoUrl(index)}
-              style={{ objectPosition: "focus" in photo ? photo.focus : "center" }}
-              width={1200}
-              height={1600}
-              unoptimized
-              loading="eager"
-              alt={photo.alt}
-              onLoad={() => setLoaded(index)}
-              onError={() => {
-                setFailed(true);
-                setPlaying(false);
-              }}
-            />
+            <>
+              {previousIndex !== null && (
+                <Image
+                  key={`outgoing-${photos[previousIndex].file}`}
+                  className="print previous-print"
+                  src={photoUrl(previousIndex)}
+                  style={{ objectPosition: "focus" in photos[previousIndex] ? photos[previousIndex].focus : "center" }}
+                  width={1200}
+                  height={1600}
+                  unoptimized
+                  loading="eager"
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
+              <Image
+                key={photo.file}
+                className={ready ? "print visible-print" : "print"}
+                src={photoUrl(index)}
+                style={{ objectPosition: "focus" in photo ? photo.focus : "center" }}
+                width={1200}
+                height={1600}
+                unoptimized
+                loading="eager"
+                alt={photo.alt}
+                onLoad={() => setLoaded(index)}
+                onError={() => {
+                  setFailed(true);
+                  setPlaying(false);
+                }}
+              />
+            </>
           )}
         </div>
         <figcaption key={photo.file}>

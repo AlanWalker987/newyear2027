@@ -89,7 +89,7 @@ export const surprise = {
         focus: "center top",
         month: "August",
         alt: "You’re smiling across the table with a banana leaf in front of you.",
-        caption: "I hope I get to sit across from you for years to come.",
+        caption: "More laughter, more meals, and more years together.",
       },
       {
         file: "12",
@@ -205,8 +205,8 @@ export const surprise = {
   celebration: {
     heading: "Happy New Year, My Love!",
     subtitle: "It’s our first New Year as husband and wife.",
-    wish: "Here’s to new adventures with my favourite person.",
-    button: "One Last Thing…",
+    wish: "Here’s to new adventures with my beautiful wife.",
+    button: "A Letter for You...",
     delays: [0, 1000, 2000, 3200, 4700],
   },
   letter: {
@@ -215,7 +215,7 @@ export const surprise = {
     paragraphs: [
       `${previous} will always hold a special place in my heart because it was the year we became husband and wife.`,
       "We’ve only been married for a few months, and I love that we’re still learning so much about each other. We have so much left to discover, so many places to explore and so many memories to make.",
-      `As we step into ${year}, I can’t promise that every day will be perfect. But I promise to keep choosing you, growing with you, laughing with you and standing beside you through whatever life brings.`,
+      `As we step into ${year}, I can’t promise that every day will be perfect. But I promise to keep choosing you, growing with you, laughing with you and standing beside you.`,
       "I hope this year brings us more happiness, new adventures, a deeper understanding of each other and countless little moments that make us smile.",
       `Thank you for sharing your life with me and for making ${previous} so special.`,
       "Here’s to our first full year of marriage and all the beautiful years ahead.",

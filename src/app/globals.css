@@ -673,14 +673,16 @@ main:not([data-scene="invitation"]) .moon {
 .paper p {
   margin-top: 1em;
 }
-.signature,
 .postscript {
   font-family: var(--script);
   font-weight: 400;
   color: #8e4745;
 }
 .signature {
-  font-size: 1.5em;
+  font-family: var(--serif);
+  font-size: 1em;
+  font-weight: 500;
+  color: #472d34;
   display: inline-block;
   margin-top: 0.34em;
 }

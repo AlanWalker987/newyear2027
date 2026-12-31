@@ -52,6 +52,7 @@
 .photo-window {
   --space: max(322px, 36svh);
   container-type: size;
+  position: relative;
   width: 100%;
   height: clamp(
     216px,
@@ -80,6 +81,29 @@
 }
 .album .visible-print {
   opacity: 1;
+}
+.album .previous-print,
+.album .visible-print {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.album .previous-print {
+  z-index: 1;
+  opacity: 1;
+  animation: photo-fade-out 0.7s ease both;
+}
+.album .visible-print {
+  z-index: 2;
+}
+@keyframes photo-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 .album figcaption {
   animation: remember 0.65s ease both;
