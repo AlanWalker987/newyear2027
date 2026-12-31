@@ -1,0 +1,5 @@
+surprise-qr.png
+*.tsbuildinfo
+out/
+.next/
+node_modules/
