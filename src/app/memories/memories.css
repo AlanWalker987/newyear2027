@@ -1,0 +1,199 @@
+.album {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(65px + env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right))
+    calc(18px + env(safe-area-inset-bottom)) max(4vw, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.8svh, 22px);
+}
+.album .night .shade {
+  background: linear-gradient(#100d1944, #21152b7a 63%, #100d19cb 90%);
+}
+.album .moon {
+  display: none;
+}
+.album .dust {
+  opacity: 0.55;
+  animation: none;
+}
+.album .sound {
+  position: absolute;
+}
+.album-return {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left));
+  top: calc(14px + env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  font-size: 0.85rem;
+  color: #f5e4e1;
+  border-radius: 20px;
+}
+.album h1 {
+  font-style: italic;
+  font-size: clamp(2rem, min(9.4vw, 6.7svh), 4rem);
+  line-height: 1.1;
+  margin: 0 0 0.75svh;
+  color: #ffe2d5;
+}
+.album figure {
+  width: min(100%, 920px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(15px, 2.7svh, 28px);
+  touch-action: pan-y pinch-zoom;
+}
+.photo-window {
+  --space: max(322px, 36svh);
+  container-type: size;
+  width: 100%;
+  height: clamp(
+    216px,
+    calc(100svh - var(--space) - env(safe-area-inset-top) - env(safe-area-inset-bottom)),
+    760px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.album .print {
+  /* Keep the first photograph's portrait proportions in every slide. */
+  --rim: clamp(4px, 0.75svh, 8px);
+  box-sizing: content-box;
+  width: min(100% - 2 * var(--rim), (100cqh - 2 * var(--rim)) * 0.75);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: var(--rim) solid #fff3e3;
+  box-shadow:
+    0 10px 30px #07041180,
+    0 0 0 1px #dfa58970;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  border-radius: 2px;
+}
+.album .visible-print {
+  opacity: 1;
+}
+.album figcaption {
+  animation: remember 0.65s ease both;
+}
+@keyframes remember {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.album .date {
+  margin: 0;
+  font-size: clamp(0.65rem, 1.45svh, 0.78rem);
+}
+.album figcaption p {
+  min-height: 2.45em;
+  max-width: 23em;
+  text-wrap: balance;
+  font: 500 clamp(1.22rem, min(5.6vw, 3.5svh), 2rem)/1.2 var(--serif);
+  margin: 0.35em auto 0;
+  text-shadow: 0 1px 6px #100d19;
+}
+.album-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.09em;
+  color: var(--ivory);
+}
+.album-controls span {
+  min-width: 69px;
+}
+.album-controls button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.album-controls .transport {
+  background: #21152bac;
+  border: 1px solid #f6d9bf7d;
+  color: #ffd7b9;
+}
+.album-controls button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.album-controls button:enabled:hover {
+  background: #fff5ed1c;
+}
+.retry {
+  min-height: 46px;
+  text-decoration: underline;
+}
+@media (min-width: 540px) {
+  .photo-window {
+    --space: clamp(344px, 23svh + 165px, 410px);
+  }
+}
+@media (max-height: 700px) {
+  .album {
+    gap: 8px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .photo-window {
+    height: max(
+      206px,
+      calc(100svh - 277px - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+    );
+  }
+  .album figcaption p {
+    font-size: 1.15rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .album {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    grid-template-rows: auto auto auto;
+    column-gap: 0;
+    padding: calc(env(safe-area-inset-top) + 64px) max(5vw, env(safe-area-inset-left))
+      calc(10px + env(safe-area-inset-bottom));
+  }
+  .album figure {
+    display: contents;
+  }
+  .photo-window {
+    grid-column: 1;
+    grid-row: 1/4;
+    height: max(
+      195px,
+      calc(100svh - 90px - env(safe-area-inset-bottom) - env(safe-area-inset-top))
+    );
+    padding-right: 4vw;
+  }
+  .album h1,
+  .album figcaption,
+  .album-controls {
+    grid-column: 2;
+  }
+  .album h1 {
+    font-size: 1.75rem;
+  }
+  .album-controls {
+    gap: 2px;
+  }
+  .album .date::before,
+  .album .date::after {
+    display: none;
+  }
+}

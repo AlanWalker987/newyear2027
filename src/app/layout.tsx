@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { StorySession } from "../components/story-session";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "@fontsource/manrope/latin-400.css";
@@ -20,7 +21,9 @@ export const viewport: Viewport = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <StorySession>{children}</StorySession>
+      </body>
     </html>
   );
 }

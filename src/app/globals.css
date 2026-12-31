@@ -715,6 +715,28 @@ main:not([data-scene="invitation"]) .moon {
     margin: 0;
   }
 }
+.letter-wrap {
+  display: contents;
+}
+.opened .unveil {
+  display: none;
+}
+.opened .stationery {
+  animation: none;
+}
+a:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 5px;
+}
+.album-link.cta {
+  display: flex;
+  margin: 1.8rem auto 0;
+  width: fit-content;
+  animation: none;
+}
+.album-link + .again {
+  margin-top: 0.8rem;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::after,

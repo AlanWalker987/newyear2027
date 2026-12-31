@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import { surprise as s } from "../config/surprise";
-import { useMusic } from "../hooks/use-music";
+import { Sound, useStorySession } from "./story-session";
 import { Envelope } from "./envelope";
 import { Fireworks, Glow, Night } from "./night";
 
@@ -117,8 +118,9 @@ function Celebration({ open }: { open: () => void }) {
 }
 
 function Letter({ replay }: { replay: () => void }) {
+  const { letterOpen, setLetterOpen } = useStorySession();
   return (
-    <>
+    <div className={letterOpen ? "opened letter-wrap" : "letter-wrap"}>
       <div className="unveil" aria-hidden="true">
         <Envelope opening />
       </div>
@@ -138,6 +140,9 @@ function Letter({ replay }: { replay: () => void }) {
           </p>
           <div className="postscript">{letter.postscript}</div>
         </article>
+        <Link className="cta album-link" href="/memories" onNavigate={() => setLetterOpen(true)}>
+          {s.memories.title} <Heart />
+        </Link>
         <button className="again" onClick={replay}>
           <svg
             width="16"
@@ -153,15 +158,15 @@ function Letter({ replay }: { replay: () => void }) {
           {letter.replay}
         </button>
       </div>
-    </>
+    </div>
   );
 }
 
 export default function Experience() {
-  const [index, setIndex] = useState(0);
+  const { music, letterOpen, setLetterOpen } = useStorySession();
+  const [index, setIndex] = useState(letterOpen ? scenes.length + 2 : 0);
   const [leaving, setLeaving] = useState(false);
   const main = useRef<HTMLElement>(null);
-  const music = useMusic();
   const scene = scenes[index - 1];
   const name =
     scene?.id ??
@@ -195,13 +200,14 @@ export default function Experience() {
       () => {
         window.scrollTo(0, 0);
         main.current?.focus({ preventScroll: true });
+        if (name === "letter") setLetterOpen(false);
         setLeaving(false);
         setIndex((i) => (i + 1) % (scenes.length + 3));
       },
       reduced() ? 0 : s.fade,
     );
     return () => window.clearTimeout(timer);
-  }, [leaving]);
+  }, [leaving, name, setLetterOpen]);
 
   return (
     <main
@@ -263,28 +269,7 @@ export default function Experience() {
           </svg>
         </button>
       )}
-      {music.muted !== null && index > 0 && (
-        <button
-          className="sound"
-          aria-label={music.muted ? "Unmute music" : "Mute music"}
-          onClick={music.toggle}
-        >
-          <svg
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3 9h4l5-4v14l-5-4H3z" />
-            <path d={music.muted ? "m16 10 5 5m0-5-5 5" : "M16 8q3 4 0 8M19 5q6 7 0 14"} />
-          </svg>
-        </button>
-      )}
+      {index > 0 && <Sound />}
     </main>
   );
 }

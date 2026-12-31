@@ -20,6 +20,9 @@ Edit [src/config/surprise.ts](src/config/surprise.ts). The defaults are ready to
 - Change `recipient`, `sender` and `year` at the top. The invitation, greeting, date, year references and signature use those values.
 - Edit `invitation.heading` and set `invitation.accent` to the last words you want in italic rose lettering. Use an empty accent for a single style.
 - Edit the story in `scenes`, the New Year reveal in `celebration` and the complete note in `letter`.
+- **Our Memories So Far** opens a separate page at `/memories` from the end of the letter. The photos play in order once, with six seconds per picture. Swipe, tap the arrows or use the left and right keys to step through the album. Manual navigation pauses playback. Reduced motion starts paused. The return link brings you back to the open letter.
+- Edit `memories.photos` in the configuration to change the order, month labels, captions or accessible descriptions. Each file name points to a WebP in `public/memories/`. The current photos are web copies with camera metadata removed. Anyone with the public URL will be able to see and download them after deployment.
+- Every slide uses the first photo’s 3:4 portrait frame. The browser crops the edges to fit. Set a photo’s optional `focus` to a CSS `object-position` value such as `"center top"` to keep the top in view. The default is centered.
 - Set `audioEnabled` to `false` to omit the music and sound button. With music enabled, the first tap starts a quiet original Web Audio piece. Tap the speaker to mute or restore it. Browsers without Web Audio continue silently.
 - Timings are in milliseconds. Each line's `at` is relative to its own scene's start. Each scene's `duration` includes its exit fade. Leave enough time after the last line for it to appear and be read. `reveal`, `fade`, the invitation and celebration delays and `letter.openingDuration` control the other transitions.
 
