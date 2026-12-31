@@ -1,5 +1,6 @@
-const recipient = "My Beautiful Wife";
-const sender = "Your Husband";
+const recipient = "Nikhitha";
+const sender = "Karthik";
+const dedication = "My Beautiful Wife";
 const year = 2027;
 const previous = year - 1;
 
@@ -114,7 +115,7 @@ export const surprise = {
   },
   invitation: {
     date: `December 31, ${previous}`,
-    heading: `For ${recipient}`,
+    heading: `For ${dedication}`,
     accent: "Beautiful Wife",
     message: "Before we begin another year together, there’s something I want you to know…",
     button: "Open Your Surprise",
@@ -183,7 +184,7 @@ export const surprise = {
   },
   letter: {
     openingDuration: 2350,
-    greeting: `To ${recipient},`,
+    greeting: `To ${dedication}`,
     paragraphs: [
       `${previous} will always hold a special place in my heart because it was the year we became husband and wife.`,
       "We’ve only been married for a few months, and I love that we’re still learning so much about each other. We have so much left to discover, so many places to explore and so many memories to make.",
@@ -194,7 +195,7 @@ export const surprise = {
       "Happy New Year, my love.",
     ],
     closing: "With all my love,",
-    signature: `${sender} ♡`,
+    signature: `Your Husband, ${sender}\u00a0♡`,
     postscript: "I love you today, tomorrow and always.",
   },
 };

@@ -21,13 +21,13 @@ Edit [src/config/surprise.ts](src/config/surprise.ts). The defaults are ready to
 - Edit `invitation.heading` and set `invitation.accent` to the last words you want in italic rose lettering. Use an empty accent for a single style.
 - Edit the story in `scenes`, the New Year reveal in `celebration` and the complete note in `letter`.
 - **Our Memories So Far** opens a separate page at `/memories` from the end of the letter. The photos play in order once, with six seconds per picture. Swipe, tap the arrows or use the left and right keys to step through the album. Manual navigation pauses playback. Reduced motion starts paused. The return link brings you back to the open letter.
-- On the last photo, **Replay Photos** starts the album again. **Restart Surprise** returns to the opening invitation and stops the music.
+- On the last photo, **Replay Photos** starts the album again. **Restart Surprise** returns to the opening invitation. Both keep the music playing and preserve the mute setting.
 - Edit `memories.photos` in the configuration to change the order, month labels, captions or accessible descriptions. Each file name points to a WebP in `public/memories/`. The current photos are web copies with camera metadata removed. Anyone with the public URL will be able to see and download them after deployment.
 - Every slide uses the first photo’s 3:4 portrait frame. The browser crops the edges to fit. Set a photo’s optional `focus` to a CSS `object-position` value such as `"center top"` to keep the top in view. The default is centered.
 - Set `audioEnabled` to `false` to omit the music and sound button. With music enabled, the first tap starts a quiet original Web Audio piece. Tap the speaker to mute or restore it. Browsers without Web Audio continue silently.
 - Timings are in milliseconds. Each line's `at` is relative to its own scene's start. Each scene's `duration` includes its exit fade. Leave enough time after the last line for it to appear and be read. `reveal`, `fade`, the invitation and celebration delays and `letter.openingDuration` control the other transitions.
 
-The site uses Next.js App Router, TypeScript, Tailwind CSS, local Fontsource fonts, SVG, CSS and Canvas. It has no backend, analytics, user accounts, remote media or required environment variables. The reduced-motion setting shows each scene's text together and removes animated effects. **Next** advances the current scene. Tab and Enter or Space operate the controls.
+The site uses Next.js App Router, TypeScript, Tailwind CSS, local Fontsource fonts, SVG, CSS and Canvas. It has no backend, analytics, user accounts, remote media or required environment variables. The reduced-motion setting shows each scene's text together and removes animated effects. **Previous** and **Next** move between scenes without interrupting the music. On the letter, **Previous** is at the top left. Tab and Enter or Space operate the controls.
 
 ## Check and build
 
@@ -67,4 +67,4 @@ The script encodes the address locally with high error correction. It writes or 
 1. Scan the code with mobile data on and verify that the invitation waits silently.
 2. Open the surprise. Check the sound button and allow about 48 seconds for **One Last Thing...** to appear.
 3. Open the letter, scroll to the signature and tap **Our Memories So Far**.
-4. On the last photo, tap **Restart Surprise** and check that the invitation opens silently.
+4. On the last photo, tap **Restart Surprise** and check that the music continues through the invitation.

@@ -481,6 +481,7 @@ h1 em {
 main {
   overflow: clip;
 }
+.previous,
 .next,
 .sound {
   display: inline-flex;
@@ -491,29 +492,37 @@ main {
   min-width: 46px;
   font-size: 0.86rem;
   color: #f6e5df;
-}
-.next,
-.sound {
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
   border: 1px solid #f8d3bd42;
   border-radius: 32px;
   background: #160d21b3;
 }
+.next,
+.sound {
+  right: max(16px, env(safe-area-inset-right));
+}
+.previous {
+  left: max(16px, env(safe-area-inset-left));
+}
+.previous,
 .next {
   bottom: calc(14px + env(safe-area-inset-bottom));
   padding: 0 16px;
 }
+[data-scene="letter"] .previous,
 .sound {
   top: calc(14px + env(safe-area-inset-top));
 }
+[data-scene="letter"] .previous,
 [data-scene="letter"] .sound {
   position: absolute;
+  bottom: auto;
 }
 main:not([data-scene="invitation"]) .moon {
   right: max(14%, 84px);
 }
 @media (max-height: 540px) {
+  .previous,
   .next,
   .sound {
     position: absolute;
@@ -659,7 +668,6 @@ main:not([data-scene="invitation"]) .moon {
 .paper h2 {
   font-size: 1.46em;
   line-height: 1.17;
-  font-style: italic;
   color: #833f42;
 }
 .paper p {

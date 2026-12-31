@@ -63,7 +63,7 @@ function score(context: AudioContext) {
       volume();
       const close = () => void context.close().catch(() => {});
       if (context.state !== "running") return close();
-      // Use the audio clock so replay never leaves a JS timer running.
+      // Close the audio context after the fade without another JS timer.
       const fadeEnd = context.createOscillator();
       fadeEnd.onended = close;
       fadeEnd.start();
@@ -96,5 +96,5 @@ export function useMusic() {
       void context?.close().catch(() => {});
     }
   }
-  return { play, stop, muted, toggle: () => setMuted(track.current?.toggle() ?? null) };
+  return { play, muted, toggle: () => setMuted(track.current?.toggle() ?? null) };
 }

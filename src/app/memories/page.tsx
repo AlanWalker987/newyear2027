@@ -32,7 +32,7 @@ function Arrow({ back = false }: { back?: boolean }) {
 }
 
 export default function Memories() {
-  const { letterOpen, setLetterOpen, music } = useStorySession();
+  const { letterOpen, setLetterOpen } = useStorySession();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [loaded, setLoaded] = useState(-1);
@@ -194,10 +194,7 @@ export default function Memories() {
             href="/"
             replace
             className="cta album-restart"
-            onNavigate={() => {
-              music.stop();
-              setLetterOpen(false);
-            }}
+            onNavigate={() => setLetterOpen(false)}
           >
             {restart}
           </Link>

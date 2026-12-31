@@ -48,7 +48,8 @@ function Invitation({ open }: { open: () => void }) {
           </>
         ) : (
           heading
-        )}
+        )}{" "}
+        <span className="block">{s.recipient}</span>
       </h1>
       <p className="support enter" style={delay(delays[3])}>
         {invitation.message}
@@ -129,7 +130,9 @@ function Letter() {
           <div className="ornament" aria-hidden="true">
             <Heart />
           </div>
-          <h2>{letter.greeting}</h2>
+          <h2>
+            <em>{letter.greeting}</em> {s.recipient},
+          </h2>
           {letter.paragraphs.map((text, i) => (
             <p key={i}>{text}</p>
           ))}
@@ -151,13 +154,14 @@ function Letter() {
 export default function Experience() {
   const { music, letterOpen } = useStorySession();
   const [index, setIndex] = useState(letterOpen ? scenes.length + 2 : 0);
-  const [leaving, setLeaving] = useState(false);
+  const [direction, setDirection] = useState<-1 | 0 | 1>(0);
+  const leaving = direction !== 0;
   const main = useRef<HTMLElement>(null);
   const scene = scenes[index - 1];
   const name =
     scene?.id ??
     (index === 0 ? "invitation" : index === scenes.length + 1 ? "celebration" : "letter");
-  const advance = useCallback(() => setLeaving(true), []);
+  const advance = useCallback(() => setDirection((step) => step || 1), []);
 
   useEffect(() => {
     if (!scene || leaving) return;
@@ -181,18 +185,18 @@ export default function Experience() {
   }, [scene, leaving, advance]);
 
   useEffect(() => {
-    if (!leaving) return;
+    if (!direction) return;
     const timer = window.setTimeout(
       () => {
         window.scrollTo(0, 0);
         main.current?.focus({ preventScroll: true });
-        setLeaving(false);
-        setIndex((i) => i + 1);
+        setDirection(0);
+        setIndex((i) => i + direction);
       },
       reduced() ? 0 : s.fade,
     );
     return () => window.clearTimeout(timer);
-  }, [leaving]);
+  }, [direction]);
 
   return (
     <main
@@ -213,7 +217,7 @@ export default function Experience() {
         {scene?.lines.map((line) => line.text).join(" ")}
         {name === "celebration" &&
           [s.year, celebration.heading, celebration.subtitle, celebration.wish].join(" ")}
-        {name === "letter" && letter.greeting}
+        {name === "letter" && `${letter.greeting} ${s.recipient},`}
       </div>
       <section
         className={`stage relative flex flex-col items-center justify-center ${leaving ? "leaving" : ""}`}
@@ -231,8 +235,29 @@ export default function Experience() {
         {name === "celebration" && <Celebration open={advance} />}
         {name === "letter" && <Letter />}
       </section>
+      {index > 0 && (
+        <button
+          className="previous"
+          aria-label="Previous scene"
+          onClick={() => setDirection(-1)}
+          disabled={leaving}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            aria-hidden="true"
+          >
+            <path d="m10 3-5 5 5 5" />
+          </svg>
+          Previous
+        </button>
+      )}
       {scene && (
-        <button className="next" aria-label="Next scene" onClick={advance}>
+        <button className="next" aria-label="Next scene" onClick={advance} disabled={leaving}>
           Next{" "}
           <svg
             width="16"
@@ -247,7 +272,7 @@ export default function Experience() {
           </svg>
         </button>
       )}
-      {index > 0 && <Sound />}
+      <Sound />
     </main>
   );
 }
