@@ -138,7 +138,7 @@ export const surprise = {
         { at: 4000, text: "and the things I achieved." },
         {
           at: 6100,
-          text: "But you’re the reason it was special.",
+          text: "But you made this year special.",
           style: "promise",
         },
       ],
@@ -183,7 +183,7 @@ export const surprise = {
         { at: 8300, text: "and more little moments we’ll never forget." },
         {
           at: 10200,
-          text: "Here;s to all the tomorrows we'll share",
+          text: "Here's to all the tomorrows we'll share",
           style: "promise",
         },
       ],
