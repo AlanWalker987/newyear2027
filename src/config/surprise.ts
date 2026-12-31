@@ -183,7 +183,7 @@ export const surprise = {
         { at: 8300, text: "and more little moments we’ll never forget." },
         {
           at: 10200,
-          text: "I’ll keep choosing you every day.",
+          text: "Here;s to all the tomorrows we'll share",
           style: "promise",
         },
       ],
