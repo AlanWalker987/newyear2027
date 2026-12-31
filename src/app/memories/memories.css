@@ -129,6 +129,33 @@
   border: 1px solid #f6d9bf7d;
   color: #ffd7b9;
 }
+.album-controls .album-replay,
+.album-controls .album-restart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  border-radius: 999px;
+  margin: 0;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 clamp(10px, 4vw, 22px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  animation: remember 0.65s ease both;
+}
+@media (max-width: 375px) {
+  .album-controls .album-replay,
+  .album-controls .album-restart {
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+  .album-controls span {
+    min-width: 56px;
+  }
+}
 .album-controls button:disabled {
   opacity: 0.32;
   cursor: default;

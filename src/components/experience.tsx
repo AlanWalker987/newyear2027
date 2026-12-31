@@ -117,7 +117,7 @@ function Celebration({ open }: { open: () => void }) {
   );
 }
 
-function Letter({ replay }: { replay: () => void }) {
+function Letter() {
   const { letterOpen, setLetterOpen } = useStorySession();
   return (
     <div className={letterOpen ? "opened letter-wrap" : "letter-wrap"}>
@@ -143,27 +143,13 @@ function Letter({ replay }: { replay: () => void }) {
         <Link className="cta album-link" href="/memories" onNavigate={() => setLetterOpen(true)}>
           {s.memories.title} <Heart />
         </Link>
-        <button className="again" onClick={replay}>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            aria-hidden="true"
-          >
-            <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" />
-          </svg>
-          {letter.replay}
-        </button>
       </div>
     </div>
   );
 }
 
 export default function Experience() {
-  const { music, letterOpen, setLetterOpen } = useStorySession();
+  const { music, letterOpen } = useStorySession();
   const [index, setIndex] = useState(letterOpen ? scenes.length + 2 : 0);
   const [leaving, setLeaving] = useState(false);
   const main = useRef<HTMLElement>(null);
@@ -200,14 +186,13 @@ export default function Experience() {
       () => {
         window.scrollTo(0, 0);
         main.current?.focus({ preventScroll: true });
-        if (name === "letter") setLetterOpen(false);
         setLeaving(false);
-        setIndex((i) => (i + 1) % (scenes.length + 3));
+        setIndex((i) => i + 1);
       },
       reduced() ? 0 : s.fade,
     );
     return () => window.clearTimeout(timer);
-  }, [leaving, name, setLetterOpen]);
+  }, [leaving]);
 
   return (
     <main
@@ -244,14 +229,7 @@ export default function Experience() {
         )}
         {scene && <Story scene={scene} />}
         {name === "celebration" && <Celebration open={advance} />}
-        {name === "letter" && (
-          <Letter
-            replay={() => {
-              music.stop();
-              advance();
-            }}
-          />
-        )}
+        {name === "letter" && <Letter />}
       </section>
       {scene && (
         <button className="next" aria-label="Next scene" onClick={advance}>

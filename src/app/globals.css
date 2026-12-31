@@ -482,7 +482,6 @@ main {
   overflow: clip;
 }
 .next,
-.again,
 .sound {
   display: inline-flex;
   align-items: center;
@@ -684,13 +683,6 @@ main:not([data-scene="invitation"]) .moon {
   padding-top: 1em;
   font-size: 1.12em;
 }
-.again {
-  margin-top: 1.55rem;
-  gap: 10px;
-  background: #100d19bf;
-  padding: 0 1.25rem;
-  border-radius: 40px;
-}
 
 @media (max-height: 700px) {
   .story,
@@ -733,9 +725,6 @@ a:focus-visible {
   margin: 1.8rem auto 0;
   width: fit-content;
   animation: none;
-}
-.album-link + .again {
-  margin-top: 0.8rem;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

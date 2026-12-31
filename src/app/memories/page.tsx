@@ -8,7 +8,7 @@ import { Sound, useStorySession } from "../../components/story-session";
 import { surprise } from "../../config/surprise";
 import "./memories.css";
 
-const { title, interval, photos } = surprise.memories;
+const { title, interval, photos, replay, restart } = surprise.memories;
 const last = photos.length - 1;
 const photoUrl = (i: number) => `/memories/${photos[i].file}.webp`;
 
@@ -32,7 +32,7 @@ function Arrow({ back = false }: { back?: boolean }) {
 }
 
 export default function Memories() {
-  const { letterOpen } = useStorySession();
+  const { letterOpen, setLetterOpen, music } = useStorySession();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [loaded, setLoaded] = useState(-1);
@@ -158,16 +158,20 @@ export default function Memories() {
         </figcaption>
       </figure>
       <div className="album-controls" role="group" aria-label="Photo slideshow">
-        <button aria-label="Previous photo" onClick={() => move(-1)} disabled={!index}>
-          <Arrow back />
-        </button>
-        <span aria-label={`Photo ${index + 1} of ${photos.length}`}>
-          {String(index + 1).padStart(2, "0")} / {photos.length}
-        </span>
+        {!end && (
+          <>
+            <button aria-label="Previous photo" onClick={() => move(-1)} disabled={!index}>
+              <Arrow back />
+            </button>
+            <span aria-label={`Photo ${index + 1} of ${photos.length}`}>
+              {String(index + 1).padStart(2, "0")} / {photos.length}
+            </span>
+          </>
+        )}
         <button
-          className="transport"
+          className={end ? "transport album-replay" : "transport"}
           onClick={toggle}
-          aria-label={end ? "Replay photos" : playing ? "Pause photos" : "Play photos"}
+          aria-label={end ? undefined : playing ? "Pause photos" : "Play photos"}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
             {end ? (
@@ -183,10 +187,25 @@ export default function Memories() {
               <path d="M6 3l15 9-15 9z" />
             )}
           </svg>
+          {end && replay}
         </button>
-        <button aria-label="Next photo" onClick={() => move(1)} disabled={end}>
-          <Arrow />
-        </button>
+        {end ? (
+          <Link
+            href="/"
+            replace
+            className="cta album-restart"
+            onNavigate={() => {
+              music.stop();
+              setLetterOpen(false);
+            }}
+          >
+            {restart}
+          </Link>
+        ) : (
+          <button aria-label="Next photo" onClick={() => move(1)}>
+            <Arrow />
+          </button>
+        )}
       </div>
     </main>
   );
