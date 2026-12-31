@@ -117,8 +117,9 @@ export const surprise = {
     date: `December 31, ${previous}`,
     heading: `For ${dedication}`,
     accent: "Beautiful Wife",
-    message: "Before we begin another year together, there’s something I want you to know…",
-    button: "Open Your Surprise",
+    message:
+      "Before we begin another year together, there’s something I want you to know…",
+    button: "See What I Made for You",
     delays: [0, 250, 500, 800, 1050],
   },
   reveal: 1100,
@@ -128,10 +129,18 @@ export const surprise = {
       id: "beginning",
       duration: 9200,
       lines: [
-        { at: 0, text: `${previous} was a special year for me.`, style: "lead" },
+        {
+          at: 0,
+          text: `${previous} was a special year for me.`,
+          style: "lead",
+        },
         { at: 2100, text: "I’ll remember the places I visited" },
         { at: 4000, text: "and the things I achieved." },
-        { at: 6100, text: "But you’re the reason it was special.", style: "promise" },
+        {
+          at: 6100,
+          text: "But you’re the reason it was special.",
+          style: "promise",
+        },
       ],
     },
     {
@@ -143,8 +152,14 @@ export const surprise = {
           text: "It’s only been a few months since we became husband and wife.",
           style: "lead",
         },
-        { at: 2700, text: "We’re still discovering little things about each other." },
-        { at: 4800, text: "We’re learning, laughing, adjusting and growing together." },
+        {
+          at: 2700,
+          text: "We’re still discovering little things about each other.",
+        },
+        {
+          at: 4800,
+          text: "We’re learning, laughing, adjusting and growing together.",
+        },
         {
           at: 7000,
           text: "Little by little, we’re building a life of our own.",
@@ -157,12 +172,20 @@ export const surprise = {
       duration: 13400,
       lines: [
         { at: 0, text: "We may not have a thousand memories yet," },
-        { at: 2100, text: "but we have a thousand tomorrows ahead of us.", style: "lead" },
+        {
+          at: 2100,
+          text: "but we have a thousand tomorrows ahead of us.",
+          style: "lead",
+        },
         { at: 4650, text: "I look forward to more adventures," },
         { at: 5650, text: "more late-night conversations," },
         { at: 7050, text: "more unexpected laughter" },
         { at: 8300, text: "and more little moments we’ll never forget." },
-        { at: 10200, text: "I’ll keep choosing you every day.", style: "promise" },
+        {
+          at: 10200,
+          text: "I’ll keep choosing you every day.",
+          style: "promise",
+        },
       ],
     },
     {
@@ -174,7 +197,11 @@ export const surprise = {
         { at: 5200, text: "I would still choose you.", style: "vow" },
       ],
     },
-  ] as { id: string; duration: number; lines: { at: number; text: string; style?: string }[] }[],
+  ] as {
+    id: string;
+    duration: number;
+    lines: { at: number; text: string; style?: string }[];
+  }[],
   celebration: {
     heading: "Happy New Year, My Love!",
     subtitle: "It’s our first New Year as husband and wife.",
